@@ -1,0 +1,133 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planetary Survival Prototype, Nicholas Meng</title>
+  <meta name="description" content="[One-sentence summary of the project]">
+  <meta name="robots" content="noindex"> <!-- dont index in search engines -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161a33'/%3E%3Ccircle cx='21' cy='19' r='6' fill='%23f0a040'/%3E%3Ccircle cx='12' cy='62' r='40' fill='%23161a33' stroke='%23f0a040' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="nav-name" href="../index.html">Nicholas Meng</a>
+      <ul>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="[GITHUB_PROFILE_URL]">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <header class="case-header wrap">
+      <h1>Planetary Survival Prototype</h1>
+      <div class="media case-overview">
+        <video src="../media/projectoverview.mp4" autoplay muted loop playsinline aria-label="Overview clip: the hoverbike, custom gravity, the time of day system, the custom sky material and the heat mechanic, each with a short caption."></video>
+      </div>
+    </header>
+
+    <div class="case-body wrap">
+
+      <article class="case-article">
+
+        <section id="constraint" aria-labelledby="constraint-title">
+          <h2 id="constraint-title">Constraints</h2>
+          <p>On a small planet, any direction can be "up" depending on your location. 
+          But many of Unreal's systems assume that the world is an infinite plane: that positive-Z is up and that the horizon is infinite.
+          I had to recreate gravity, vehicle movement, atmosphere rendering, and other systems for this prototype.
+          </p>
+          <p>
+            This planet rotates around a sun (although really the sun rotates around it), which introduces a lot of cool mechanics.
+          Your time of day depends on where you are on the planet, and driving fast across the surface changes your local time faster,
+        meaning you can "outrun" the sunrise. The north and south poles are also in infinite sunset/sunrise.</p>
+        </section>
+
+        <section id="system-1" aria-labelledby="system-1-title">
+          <h2 id="system-1-title">Gravity agnostic hover vehicle</h2>
+          <p class="source">Source: <a href="[REPO_URL]/blob/main/[path/to/HoverMovementComponent.cpp]">HoverMovementComponent.cpp</a> · <a href="[BLUEPRINTUE_URL]">Blueprint graphs</a></p>
+          <div class="media">
+            <video src="../media/system1.mp4" autoplay muted loop playsinline aria-label="Clip: Gravity agnostic hover vehicle"></video>
+          </div>
+          <ul class="system-points">
+            <li>The hoverbike integrates its own velocity in C++ on a fixed 60 Hz timestep instead of using Unreal's vehicle physics, because physics gravity only points down the Z axis. 
+</li>
+            <li>Four sphere-trace probes sample the ground. Their distances drive a height spring with different stiffness for compression and extension, and their surface normals blend into a smoothed up vector that the bike aligns to. 
+</li>
+            <li>A custom C++ player controller keeps control rotation aligned to local gravity so looking and steering feel normal at all parts of the planet.
+</li>
+          </ul>
+        </section>
+
+        <section id="system-2" aria-labelledby="system-2-title">
+          <h2 id="system-2-title">Sun, sky and time of day</h2>
+
+          <div class="media">
+            <video src="../media/system2.mp4" autoplay muted loop playsinline aria-label="Clip: Sun, sky and time of day"></video>
+          </div>
+          <ul class="system-points">
+            <li>Unreal's Sky Atmosphere assumes a planet hundreds of kilometers across, so on a ~5 km planet they can't produce a sunset at all. I wrote a custom sky material that takes the sun's direction and the viewer's local up, and samples authored color curves for day, night and sunset bands. It also draws its own sun disc.
+</li>
+            <li>One actor owns time and the sun's position. It drives the directional light and sky light and passes the sun's direction to every material through a Material Parameter Collection. 
+</li>
+            <li>
+              Sun elevation drives a temperature value for each actor that causes changes (WPO melting, post processing) and heats the player, whose body temperature chases it slowly.
+              <video class="inline-shot" src="../media/system2video1.mp4" autoplay muted loop playsinline aria-label="Clip: the player moves through shade under the sunset sky while a heat warning shows the temperature rising from 33 to 36 degrees."></video>
+            </li>
+            <li>Lumen can't see the runtime-generated voxel terrain of the planet, so I replaced it with curve-driven stylized lighting, which also suits the art direction. 
+</li>
+            <li>
+              The sun's rendered rotation moves in small steps so virtual shadow maps stay cached.
+            </li>
+          </ul>
+        </section>
+
+        <section id="system-3" aria-labelledby="system-3-title">
+          <h2 id="system-3-title">Holographic planet map</h2>
+
+          <div class="media">
+            <video src="../media/system3.mp4" autoplay muted loop playsinline aria-label="Clip: Holographic planet map"></video>
+          </div>
+          <ul class="system-points">
+            <li>The map is a handheld hologram that raises with an animation and zooms.
+</li>
+            <li>The globe's material takes the sun's direction, rotated into the globe's own space, and shades the surface with the same color curve used for day, night and sunset. It also shows the sun's orbital axis and the player's position and heading.
+</li>
+          </ul>
+        </section>
+
+        <section id="system-4" aria-labelledby="system-4-title">
+          <h2 id="system-4-title">The obelisk</h2>
+          <p class="source">Source: <a href="[REPO_URL]/blob/main/[path/to/Obelisk.cpp]">Obelisk.cpp</a> · <a href="[REPO_URL]/blob/main/[path/to/ObeliskSubsystem.cpp]">ObeliskSubsystem.cpp</a> · <a href="[REPO_URL]/blob/main/[path/to/ObeliskSystem.md]">ObeliskSystem.md</a></p>
+          <div class="media">
+            <video src="../media/system4.mp4" autoplay muted loop playsinline aria-label="Clip: The obelisk"></video>
+          </div>
+          <ul class="system-points">
+            <li>A second body orbiting the planet.</li>
+            <li>An orthonormal orbit basis is built once from its placement and an authored axis, and a phase angle advances along it each frame. It doesn't cast dynamic shadows.</li>
+            <li>Nearby text changes depending on the obelisk's elevation. Text appears in three forms: fixed on screen, floating in the world facing the player, and inscribed on surfaces.</li>
+            <li>
+              (If the purpose in a survival game is a bit unclear, I'm planning for it to be a diagetic dialogue/text system driven by a sci-fi translation device.)
+            </li>
+          </ul>
+        </section>
+
+        <a class="back-link" href="../index.html#projects">Back to projects</a>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Nicholas Meng, 2026</p>
+    </div>
+  </footer>
+</body>
+</html>

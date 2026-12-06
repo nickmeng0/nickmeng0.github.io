@@ -3,11 +3,160 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio</title>
-  <meta name="robots" content="noindex">
+  <title>Nicholas Meng Portfolio</title>
+  <meta name="description" content="[One-sentence description of you and your work]">
+  <meta name="robots" content="noindex"> <!-- dont index in search engines -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161a33'/%3E%3Ccircle cx='21' cy='19' r='6' fill='%23f0a040'/%3E%3Ccircle cx='12' cy='62' r='40' fill='%23161a33' stroke='%23f0a040' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>Portfolio</h1>
-  <p>Under construction.</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="nav-name" href="index.html">Nicholas Meng</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="[GITHUB_PROFILE_URL]">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <svg class="hero-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="sun-glow">
+            <stop offset="0" stop-color="#f0a040" stop-opacity="0.55"/>
+            <stop offset="0.35" stop-color="#f0a040" stop-opacity="0.18"/>
+            <stop offset="1" stop-color="#f0a040" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="sun-disc" cx="0.45" cy="0.4" r="0.6">
+            <stop offset="0" stop-color="#ffd89a"/>
+            <stop offset="1" stop-color="#f0a040"/>
+          </radialGradient>
+          <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1600" y2="0">
+            <stop offset="0" stop-color="#4f9a9a" stop-opacity="0"/>
+            <stop offset="0.4" stop-color="#4f9a9a" stop-opacity="0.7"/>
+            <stop offset="0.8" stop-color="#f0a040"/>
+          </linearGradient>
+        </defs>
+
+        <g class="sun">
+          <circle cx="1320" cy="772" r="380" fill="url(#sun-glow)"/>
+          <circle cx="1320" cy="772" r="62" fill="url(#sun-disc)"/>
+        </g>
+
+        <circle cx="900" cy="6740" r="6000" fill="#161a33" stroke="url(#rim)" stroke-width="2"/>
+      </svg>
+
+      <div class="hero-content wrap">
+        <h1 id="hero-title">Nicholas Meng</h1>
+        <p class="hero-line">Princeton CS '28</p>
+        <p class="hero-line">Gameplay programming & 3D geometry portfolio</p>
+
+        <p class="hero-links">
+          <a href="#projects">Projects</a>
+          <a href="[GITHUB_PROFILE_URL]">GitHub</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <h2 class="section-title" id="projects-title">Projects</h2>
+
+        <article class="featured" aria-labelledby="featured-title">
+          <div class="media featured-image">
+            <video src="media/projectoverview.mp4" autoplay muted loop playsinline aria-label="Overview clip: the hoverbike, custom gravity, the time of day system, the custom sky material and the heat mechanic, each with a short caption."></video>
+          </div>
+          <div class="featured-text">
+            <h3 id="featured-title"><a href="projects/featured.html">Planetary Survival Prototype</a></h3>
+            <p>A first-person survival prototype in Unreal Engine 5 set on a small planet (which creates a bunch of cool mechanics involving the sun). I built movement, gravity and lighting systems in C++, BP, and materials.</p>
+            <p class="source">Source: <a href="[REPO_URL]/[hover-folder]">Hover vehicle</a> · <a href="[REPO_URL]/[obelisk-folder]">Obelisk</a></p>
+          </div>
+
+          <ul class="systems">
+            <li>
+              <a href="projects/featured.html#system-1">
+                <span class="media"><img src="media/system1thumbnail.png" alt="" loading="lazy" decoding="async"></span>
+                <span class="systems-label">Gravity and controls for a hoverbike that works at any location on the planet</span>
+              </a>
+            </li>
+            <li>
+              <a href="projects/featured.html#system-2">
+                <span class="media"><img src="media/system2thumbnail.png" alt="" loading="lazy" decoding="async"></span>
+                <span class="systems-label">Time system & custom sky, since UE's default can't make sunsets on a small planet</span>
+              </a>
+            </li>
+            <li>
+              <a href="projects/featured.html#system-3">
+                <span class="media"><img src="media/system3thumbnail.png" alt="" loading="lazy" decoding="async"></span>
+                <span class="systems-label">Handheld globe map showing time of day across the planet</span>
+              </a>
+            </li>
+            <li>
+              <a href="projects/featured.html#system-4">
+                <span class="media"><img src="media/system4thumbnail.png" alt="" loading="lazy" decoding="async"></span>
+                <span class="systems-label">Text in the world changes based on an orbiting satellite's position in the sky</span>
+              </a>
+            </li>
+          </ul>
+        </article>
+
+        <ol class="projects" aria-label="Other work">
+
+          <li class="project">
+            <div class="media">
+              <img src="media/otherwork1thumbnail.png" alt="Pipeline diagram: drone photos of a roof become a 3D point cloud, then plane detection, a concave hull, azimuth and tilt, solar irradiance and finally solar potential." loading="lazy" decoding="async">
+            </div>
+            <div class="project-text">
+              <h4><a href="https://ieeexplore.ieee.org/document/10534992" target="_blank" rel="noopener noreferrer">Rooftop Solar Estimation from Drone Photogrammetry</a></h4>
+              <p>An autonomous pipeline that turns drone photos into 3D roof models and estimates how much power solar panels on each roof would produce. First-author paper, IEEE MIT URTC 2023.</p>
+            </div>
+          </li>
+
+          <li class="project">
+
+            <div class="media media--quad">
+              <img src="media/otherwork2thumbnail1.png" alt="A painterly castle on a hill above a grassy field" loading="lazy" decoding="async">
+              <img src="media/otherwork2thumbnail2.png" alt="A bedroom lit in deep blue" loading="lazy" decoding="async">
+              <img src="media/otherwork2thumbnail3.png" alt="A classroom with desks and furniture floating into an empty white space" loading="lazy" decoding="async">
+              <img src="media/otherwork2thumbnail4.png" alt="A fantasy village at sunset with an open book on a stone lectern" loading="lazy" decoding="async">
+            </div>
+            <div class="project-text">
+              <h4><a href="https://nick-meng.itch.io/nick-kelly-isp" target="_blank" rel="noopener noreferrer">Linking Worlds</a></h4>
+              <p>A three level 2.5D platformer that blends stylized fantasy with photorealistic environments that I made to learn Unreal Engine 5.</p>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <h2 class="section-title" id="about-title">About</h2>
+        <div class="about-text">
+          <p>Gameplay systems and tools to model complete, cathartic worlds.</p>
+          <p>Interested in team alignment and how creative visions can be communicated. </p>
+          <ul class="contact">
+            <li><span class="contact-label">Email</span> <a href="mailto:nm9233@princeeton.edu">nm9233@princeton.edu</a></li>
+            <li><span class="contact-label">GitHub</span> <a href="[GITHUB_PROFILE_URL]">[github.com/username]</a></li>
+
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Nicholas Meng, 2026</p>
+    </div>
+  </footer>
 </body>
 </html>
